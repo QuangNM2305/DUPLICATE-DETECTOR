@@ -9,7 +9,9 @@ from core.ppjoin import ppjoin, ppjoin_with_stats
 from core.text_utils import jaccard_similarity, shingle_text
 
 
-def _brute_force_pairs(sets: list[frozenset[str]], threshold: float, empty_value: float = 0.0) -> list[tuple[int, int, float]]:
+def _brute_force_pairs(
+    sets: list[frozenset[str]], threshold: float, empty_value: float = 0.0
+) -> list[tuple[int, int, float]]:
     out: list[tuple[int, int, float]] = []
     for i in range(len(sets)):
         for j in range(i + 1, len(sets)):

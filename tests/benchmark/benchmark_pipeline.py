@@ -94,7 +94,8 @@ def run_benchmark(
         )
         print(
             f"n={n:4d} | bf={bf_str:>8s} | "
-            f"lsh_base={base_metrics.elapsed_seconds:.4f}s ({base_metrics.peak_memory_kb:.1f} KiB) | "
+            f"lsh_base={base_metrics.elapsed_seconds:.4f}s "
+            f"({base_metrics.peak_memory_kb:.1f} KiB) | "
             f"lsh_opt={opt_metrics.elapsed_seconds:.4f}s ({opt_metrics.peak_memory_kb:.1f} KiB) | "
             f"block_jw={block_metrics.elapsed_seconds:.4f}s"
         )

@@ -31,7 +31,11 @@ def _exact_jaccard(a: AbstractSet[T], b: AbstractSet[T], empty_value: float) -> 
         return empty_value
     if not a or not b:
         return 0.0
-    inter = sum(1 for item in a if item in b) if len(a) <= len(b) else sum(1 for item in b if item in a)
+    inter = (
+        sum(1 for item in a if item in b)
+        if len(a) <= len(b)
+        else sum(1 for item in b if item in a)
+    )
     return inter / (len(a) + len(b) - inter)
 
 
@@ -71,9 +75,17 @@ def ppjoin_with_stats(
     empty_value: float = 0.0,
 ) -> tuple[list[tuple[int, int, float]], PPJoinStats]:
     """Run PPJoin exact similarity join and return ``(results, stats)``."""
-    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not (0.0 <= threshold <= 1.0):
+    if (
+        isinstance(threshold, bool)
+        or not isinstance(threshold, (int, float))
+        or not (0.0 <= threshold <= 1.0)
+    ):
         raise ValueError(f"threshold must be in [0.0, 1.0], got {threshold!r}")
-    if isinstance(empty_value, bool) or not isinstance(empty_value, (int, float)) or not (0.0 <= empty_value <= 1.0):
+    if (
+        isinstance(empty_value, bool)
+        or not isinstance(empty_value, (int, float))
+        or not (0.0 <= empty_value <= 1.0)
+    ):
         raise ValueError(f"empty_value must be in [0.0, 1.0], got {empty_value!r}")
 
     min_score = float(threshold)
@@ -82,7 +94,9 @@ def ppjoin_with_stats(
     total_possible = (n * (n - 1)) // 2
 
     if n < 2:
-        return [], PPJoinStats(total_sets=n, total_pairs_possible=0, candidate_pairs_checked=0, matched_pairs=0)
+        return [], PPJoinStats(
+            total_sets=n, total_pairs_possible=0, candidate_pairs_checked=0, matched_pairs=0
+        )
 
     if min_score == 0.0:
         all_pairs = [
@@ -167,7 +181,9 @@ def ppjoin_with_stats(
             alpha = max(1, _safe_ceil((min_score / (1.0 + min_score)) * (len_x + len_y)))
             if prefix_overlap + min(len_x - last_px - 1, len_y - last_py - 1) < alpha:
                 continue
-            total_overlap = _merge_overlap(tokens_x, last_px + 1, tokens_y, last_py + 1, prefix_overlap, alpha)
+            total_overlap = _merge_overlap(
+                tokens_x, last_px + 1, tokens_y, last_py + 1, prefix_overlap, alpha
+            )
             score = total_overlap / (len_x + len_y - total_overlap)
             if score >= min_score:
                 pair_i, pair_j = (orig_x, orig_y) if orig_x < orig_y else (orig_y, orig_x)

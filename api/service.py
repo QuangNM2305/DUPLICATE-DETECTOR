@@ -87,7 +87,11 @@ class DupDetectService:
     def query_similar(self, req: QuerySimilarRequest) -> QuerySimilarResponse:
         query_shingles = shingle_text(req.text, k=req.shingle_k)
         query_tokens = normalize_vietnamese(req.text).split()
-        query_mh = minhash(query_shingles, num_hashes=128, seed=42) if req.method == SimilarityMethod.MINHASH else []
+        query_mh = (
+            minhash(query_shingles, num_hashes=128, seed=42)
+            if req.method == SimilarityMethod.MINHASH
+            else []
+        )
         query_sh = simhash_signature(query_tokens) if req.method == SimilarityMethod.SIMHASH else 0
 
         matches: list[SimilarMatch] = []

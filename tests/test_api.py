@@ -94,7 +94,11 @@ def test_full_workflow_f1_to_f6() -> None:
     # F5: Code compare (real Winnowing)
     cc = client.post(
         "/api/v1/code/compare",
-        json={"language": "python", "source_a": "def f(x): return x + 1", "source_b": "def g(y): return y + 1"},
+        json={
+            "language": "python",
+            "source_a": "def f(x): return x + 1",
+            "source_b": "def g(y): return y + 1",
+        },
     )
     assert cc.status_code == 200
     assert cc.json()["similarity"] == 1.0

@@ -1,5 +1,3 @@
-from fractions import Fraction
-
 from hypothesis import given, settings, strategies as st
 
 from dedup.core import clusters, jdist, merge, normalize, render, shingles, units

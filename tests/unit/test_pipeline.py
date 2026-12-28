@@ -20,9 +20,16 @@ class TestSimilarityHelpers:
     """Tests for src.algorithms.similarity."""
 
     def test_supported_methods(self) -> None:
-        assert compute_text_similarity("hello world", "hello world", method="jaccard") == 1.0
         assert (
-            compute_text_similarity("hello world foo", "hello world foo", method="word_jaccard", k=2)
+            compute_text_similarity(
+                "hello world", "hello world", method="jaccard"
+            )
+            == 1.0
+        )
+        assert (
+            compute_text_similarity(
+                "hello world foo", "hello world foo", method="word_jaccard", k=2
+            )
             == 1.0
         )
         assert compute_text_similarity("kitten", "sitting", method="levenshtein") == pytest.approx(

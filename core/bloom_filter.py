@@ -26,7 +26,10 @@ class BloomFilter:
             raise ValueError("expected_items must be positive.")
         if not (0.0 < false_positive_rate < 1.0):
             raise ValueError("false_positive_rate must be in (0, 1).")
-        m = max(8, math.ceil(-(expected_items * math.log(false_positive_rate)) / (math.log(2) ** 2)))
+        m = max(
+            8,
+            math.ceil(-(expected_items * math.log(false_positive_rate)) / (math.log(2) ** 2)),
+        )
         k = max(1, round((m / expected_items) * math.log(2)))
         return cls(bit_size=m, num_hashes=k)
 
