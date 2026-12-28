@@ -1,0 +1,74 @@
+[
+  {
+    "n": 100,
+    "baseline": {
+      "name": "minhash_baseline_n100",
+      "elapsed_seconds": 3.90776,
+      "peak_memory_bytes": 580916,
+      "peak_memory_kb": 567.3,
+      "candidate_pairs": 0,
+      "duplicate_groups": 0,
+      "duplicate_count": 0,
+      "top_hotspots": []
+    },
+    "optimized": {
+      "name": "minhash_optimized_n100",
+      "elapsed_seconds": 5.176619,
+      "peak_memory_bytes": 161088,
+      "peak_memory_kb": 157.31,
+      "candidate_pairs": 0,
+      "duplicate_groups": 0,
+      "duplicate_count": 0,
+      "top_hotspots": []
+    },
+    "speedup": 0.75
+  },
+  {
+    "n": 500,
+    "baseline": {
+      "name": "minhash_baseline_n500",
+      "elapsed_seconds": 18.114637,
+      "peak_memory_bytes": 2859172,
+      "peak_memory_kb": 2792.16,
+      "candidate_pairs": 0,
+      "duplicate_groups": 0,
+      "duplicate_count": 0,
+      "top_hotspots": []
+    },
+    "optimized": {
+      "name": "minhash_optimized_n500",
+      "elapsed_seconds": 28.385854,
+      "peak_memory_bytes": 634096,
+      "peak_memory_kb": 619.23,
+      "candidate_pairs": 0,
+      "duplicate_groups": 0,
+      "duplicate_count": 0,
+      "top_hotspots": []
+    },
+    "speedup": 0.64
+  },
+  {
+    "n": 1000,
+    "baseline": {
+      "name": "minhash_baseline_n1000",
+      "elapsed_seconds": 39.124733,
+      "peak_memory_bytes": 5707480,
+      "peak_memory_kb": 5573.71,
+      "candidate_pairs": 0,
+      "duplicate_groups": 0,
+      "duplicate_count": 0,
+      "top_hotspots": []
+    },
+    "optimized": {
+      "name": "minhash_optimized_n1000",
+      "elapsed_seconds": 55.67712,
+      "peak_memory_bytes": 1205648,
+      "peak_memory_kb": 1177.39,
+      "candidate_pairs": 0,
+      "duplicate_groups": 0,
+      "duplicate_count": 0,
+      "top_hotspots": []
+    },
+    "speedup": 0.7
+  }
+]

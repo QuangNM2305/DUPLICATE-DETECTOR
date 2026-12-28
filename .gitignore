@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+.venv-*/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+htmlcov/
+coverage.xml
+
+# Lean 4 build cache
+lean/.lake/
+
+# Large local benchmark tools / temp outputs
+experiments/tools/
+experiments/n4_jplag_out.zip
+experiments/n4_submissions/
+
+# Environment & IDE
+.env
+.env.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

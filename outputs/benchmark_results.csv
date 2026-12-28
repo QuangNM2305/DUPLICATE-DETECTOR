@@ -1,0 +1,4 @@
+﻿records,duplicate_pairs,optimized_ms,brute_force_ms,speedup,optimized_peak_kb,brute_force_peak_kb
+100,20,6.775,11.168,1.648,369.58,182.76
+250,50,10.64,81.757,7.684,862.15,450.37
+500,100,36.618,324.606,8.865,1735.28,906.05

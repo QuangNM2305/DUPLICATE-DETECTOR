@@ -1,0 +1,9 @@
+id,title,content
+D001,Machine learning overview,"machine learning detects duplicate documents using token similarity and text normalization"
+D002,Machine learning overview copy,"machine learning detects duplicate documents using token similarity and text normalization"
+D003,Machine learning revised,"machine learning identifies duplicate documents using token similarity and text normalization"
+D004,Weather report,"weather forecast predicts sunny conditions with low humidity and light wind"
+D005,Weather report copy,"weather forecast predicts sunny conditions with low humidity and light wind"
+D006,Database indexing,"database indexing improves query performance through balanced trees and hash structures"
+D007,Database indexing revised,"database indexing improves search performance through balanced trees and hash structures"
+D008,Independent note,"the campus library opens early during the examination period"

@@ -1,0 +1,13 @@
+{
+  "n": 1000000,
+  "bit_size": 9585059,
+  "memory_mb": 1.14,
+  "num_hashes": 7,
+  "insert_seconds": 4.675,
+  "query_100k_seconds": 0.449,
+  "false_negatives": 0,
+  "empirical_fp_rate": 0.00977,
+  "theoretical_fp_rate": 0.010039,
+  "relative_error_pct": 2.68,
+  "within_10pct_criterion": true
+}

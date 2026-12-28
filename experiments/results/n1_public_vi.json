@@ -1,0 +1,12 @@
+{
+  "source": "wikimedia/wikipedia (20231101.vi)",
+  "license": "CC BY-SA 4.0",
+  "n_public_articles": 10000,
+  "n_planted_duplicates": 200,
+  "download_seconds": 14.12,
+  "cluster_seconds": 66.71,
+  "candidate_pairs": 566211,
+  "verified_pairs": 244,
+  "precision": 0.8197,
+  "recall": 1.0
+}

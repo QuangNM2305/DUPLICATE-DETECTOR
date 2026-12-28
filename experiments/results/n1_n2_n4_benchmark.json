@@ -1,0 +1,41 @@
+{
+  "N1": {
+    "n_docs": 1000000,
+    "planted_pairs": 2000,
+    "gen_seconds": 14.04,
+    "cluster_seconds": 585.05,
+    "under_1_hour": true,
+    "candidate_pairs": 20664455,
+    "verified_pairs": 1866,
+    "precision": 1.0,
+    "recall": 0.933
+  },
+  "N2": {
+    "n_docs": 100000,
+    "bands": 25,
+    "rows": 4,
+    "total_possible_pairs": 4999950000,
+    "our_candidate_pairs": 826227,
+    "reduction_orders_of_magnitude": 3.78,
+    "our_recall_at_0_8": 0.938,
+    "datasketch_recall_at_0_8": 0.938,
+    "recall_diff": 0.0,
+    "our_index_seconds": 13.036,
+    "datasketch_index_seconds": 49.198,
+    "our_throughput_docs_per_sec": 7671.1,
+    "datasketch_throughput_docs_per_sec": 2032.6,
+    "ppjoin_5k_ms": 166.41,
+    "ppjoin_5k_candidates": 41,
+    "ppjoin_5k_matches": 0
+  },
+  "N4": {
+    "total_pairs": 100,
+    "tp": 50,
+    "fp": 0,
+    "fn": 0,
+    "tn": 50,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  }
+}

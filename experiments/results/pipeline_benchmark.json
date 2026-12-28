@@ -1,0 +1,135 @@
+[
+  {
+    "n": 100,
+    "brute_force": {
+      "name": "brute_force_n100",
+      "elapsed_seconds": 0.022958,
+      "peak_memory_bytes": 781284,
+      "peak_memory_kb": 762.97,
+      "candidate_pairs": 4950,
+      "duplicate_groups": 20,
+      "duplicate_count": 40,
+      "top_hotspots": []
+    },
+    "lsh_baseline": {
+      "name": "lsh_baseline_n100",
+      "elapsed_seconds": 4.091952,
+      "peak_memory_bytes": 1363484,
+      "peak_memory_kb": 1331.53,
+      "candidate_pairs": 31,
+      "duplicate_groups": 20,
+      "duplicate_count": 40,
+      "top_hotspots": []
+    },
+    "lsh_optimized": {
+      "name": "lsh_optimized_n100",
+      "elapsed_seconds": 5.847402,
+      "peak_memory_bytes": 925668,
+      "peak_memory_kb": 903.97,
+      "candidate_pairs": 31,
+      "duplicate_groups": 20,
+      "duplicate_count": 40,
+      "top_hotspots": []
+    },
+    "blocking_jaro_winkler": {
+      "name": "blocking_jw_n100",
+      "elapsed_seconds": 0.173518,
+      "peak_memory_bytes": 211460,
+      "peak_memory_kb": 206.5,
+      "candidate_pairs": 1021,
+      "duplicate_groups": 5,
+      "duplicate_count": 100,
+      "top_hotspots": []
+    },
+    "exact_group_match_vs_bf": true
+  },
+  {
+    "n": 500,
+    "brute_force": {
+      "name": "brute_force_n500",
+      "elapsed_seconds": 0.800689,
+      "peak_memory_bytes": 3641204,
+      "peak_memory_kb": 3555.86,
+      "candidate_pairs": 124750,
+      "duplicate_groups": 100,
+      "duplicate_count": 200,
+      "top_hotspots": []
+    },
+    "lsh_baseline": {
+      "name": "lsh_baseline_n500",
+      "elapsed_seconds": 21.164721,
+      "peak_memory_bytes": 6573393,
+      "peak_memory_kb": 6419.33,
+      "candidate_pairs": 400,
+      "duplicate_groups": 100,
+      "duplicate_count": 200,
+      "top_hotspots": [
+        "1194018 function calls in 21.148 seconds",
+        "Ordered by: cumulative time",
+        "List reduced from 44 to 6 due to restriction <6>",
+        "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+        "1    0.036    0.036   21.148   21.148 C:\\Users\\Minh Quang\\.gemini\\antigravity\\scratch\\dupdetect\\src\\algorithms\\pipeline.py:71(detect_duplicates)",
+        "500   19.612    0.039   20.850    0.042 C:\\Users\\Minh Quang\\.gemini\\antigravity\\scratch\\dupdetect\\src\\algorithms\\minhash.py:83(minhash)",
+        "500    0.056    0.000    0.955    0.002 C:\\Users\\Minh Quang\\.gemini\\antigravity\\scratch\\dupdetect\\src\\algorithms\\minhash.py:56(generate_hash_coefficients)",
+        "128000    0.123    0.000    0.875    0.000 C:\\Users\\Minh Quang\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\random.py:332(randint)",
+        "128000    0.315    0.000    0.753    0.000 C:\\Users\\Minh Quang\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\random.py:291(randrange)",
+        "128000    0.185    0.000    0.395    0.000 C:\\Users\\Minh Quang\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\random.py:242(_randbelow_with_getrandbits)"
+      ]
+    },
+    "lsh_optimized": {
+      "name": "lsh_optimized_n500",
+      "elapsed_seconds": 27.385676,
+      "peak_memory_bytes": 4253416,
+      "peak_memory_kb": 4153.73,
+      "candidate_pairs": 400,
+      "duplicate_groups": 100,
+      "duplicate_count": 200,
+      "top_hotspots": []
+    },
+    "blocking_jaro_winkler": {
+      "name": "blocking_jw_n500",
+      "elapsed_seconds": 0.807093,
+      "peak_memory_bytes": 1718456,
+      "peak_memory_kb": 1678.18,
+      "candidate_pairs": 6482,
+      "duplicate_groups": 20,
+      "duplicate_count": 500,
+      "top_hotspots": []
+    },
+    "exact_group_match_vs_bf": true
+  },
+  {
+    "n": 1000,
+    "brute_force": null,
+    "lsh_baseline": {
+      "name": "lsh_baseline_n1000",
+      "elapsed_seconds": 43.58545,
+      "peak_memory_bytes": 13248816,
+      "peak_memory_kb": 12938.3,
+      "candidate_pairs": 1434,
+      "duplicate_groups": 200,
+      "duplicate_count": 400,
+      "top_hotspots": []
+    },
+    "lsh_optimized": {
+      "name": "lsh_optimized_n1000",
+      "elapsed_seconds": 54.882308,
+      "peak_memory_bytes": 8661830,
+      "peak_memory_kb": 8458.82,
+      "candidate_pairs": 1434,
+      "duplicate_groups": 200,
+      "duplicate_count": 400,
+      "top_hotspots": []
+    },
+    "blocking_jaro_winkler": {
+      "name": "blocking_jw_n1000",
+      "elapsed_seconds": 1.574834,
+      "peak_memory_bytes": 3021536,
+      "peak_memory_kb": 2950.72,
+      "candidate_pairs": 12717,
+      "duplicate_groups": 40,
+      "duplicate_count": 1000,
+      "top_hotspots": []
+    }
+  }
+]
