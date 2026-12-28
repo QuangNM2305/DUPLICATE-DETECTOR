@@ -1,61 +1,104 @@
-# DupDetect — Hệ thống Phát hiện Tài liệu Trùng lặp & Hợp nhất Bản ghi (Đề tài 06)
+<div align="center">
 
-Phần mã nguồn lõi toán học,thuật toán lõi,dịch vụ REST API Backend và giao diện Frontend/QA Streamlit cho học phần Toán rời rạc.
+# 🔎 DupDetect — Duplicate Detection & Record Linkage
 
-## Cấu trúc thư mục
+**Đề tài 06 · Học phần Toán rời rạc (Discrete Mathematics) · Trường Đại học Việt Nhật – ĐHQGHN**
 
-- `app.py`, `run_app.bat`, `run_app.sh`: Giao diện web tương tác Streamlit của Member 4 (upload dữ liệu CSV/JSON/JSONL, phát hiện trùng lặp, gom nhóm, benchmark, mutation testing).
-- `dupdetect/`: Module hỗ trợ Frontend/QA (parser CSV/JSON, sinh dữ liệu tổng hợp, benchmark, mutation testing và baseline Inverted Index).
-- `sample_data/`: Dữ liệu mẫu (`demo_documents.csv`).
-- `scripts/`: Script chạy thực nghiệm (`run_experiments.py`) và kiểm thử đột biến (`run_mutation_tests.py`).
-- `outputs/`: Kết quả benchmark CSV và biểu đồ PNG (`benchmark_time.png`, `benchmark_memory.png`, `benchmark_speedup.png`).
-- `dedup/`: Bản cài đặt tham chiếu mô hình toán học M1–M4 của Member 1 (`core.py`: `normalize`, `shingles`, `jdist`, `clusters`, `units`, `merge`, `render`).
-- `core/`: Tiện ích chuẩn hóa văn bản tiếng Việt, shingling cơ bản, Jaccard, Union-Find, `BloomFilter`, `SimHash`, `Winnowing` và `PPJoin`.
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115.6-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.44.1-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Lean 4](https://img.shields.io/badge/Lean%204-v4.24.0%20%2B%20Mathlib-blue)](https://lean-lang.org/)
+[![Tests](https://img.shields.io/badge/Tests-146%20passed-2ea44f?logo=pytest&logoColor=white)](#-kiểm-thử--kiểm-tra-chất-lượng)
+[![Coverage](https://img.shields.io/badge/Branch%20Coverage-%3E95%25-brightgreen)](#-kiểm-thử--kiểm-tra-chất-lượng)
+[![Mypy](https://img.shields.io/badge/Mypy-strict%200%20errors-blue)](#-kiểm-thử--kiểm-tra-chất-lượng)
+[![Release](https://img.shields.io/badge/Release-v1.0-indigo)](https://github.com/QuangNM2305/DUPLICATE-DETECTOR/releases/tag/v1.0)
+
+[Tính năng F1–F6](#-tính-năng-chính-f1f6) • [Kiến trúc](#-kiến-trúc-hệ-thống) • [Khởi chạy nhanh](#-khởi-chạy-nhanh) • [Thực nghiệm N1–N4](#-kết-quả-thực-nghiệm-tiêu-chuẩn-n1n4) • [Lean 4](#-kiểm-chứng-hình-thức-bằng-lean-4)
+
+</div>
+
+---
+
+## ✨ Tính năng chính (F1–F6)
+
+| Mã | Chức năng | Thuật toán / Công nghệ |
+|---|---|---|
+| **F1** | Tải lên kho tài liệu (`CSV`, `JSON`, `JSONL`, `TXT`) hoặc bảng bản ghi; chuẩn hóa tiếng Việt Unicode NFC/NFD | `core/text_utils.py`, `dupdetect/io_utils.py` |
+| **F2** | Truy vấn tài liệu tương tự theo ngưỡng $\tau$ | **MinHash** (Jaccard) & **SimHash** (Cosine / Hamming) |
+| **F3** | Gom cụm toàn bộ kho, hiển thị cặp tương tự thấp nhất & đề xuất bản ghi đại diện | **LSH Banding** + **Disjoint Set Union (DSU)** |
+| **F4** | Kiểm tra nhanh phần tử đã tồn tại trong kho | **Bloom Filter** (`bytearray` + double hashing `BLAKE2b`) |
+| **F5** | Phát hiện trùng lặp mã nguồn (`Python`, `C`, `C++`) bỏ chú thích & chuẩn hóa định danh | **Code Tokenizer** + **Winnowing** |
+| **F6** | Giao diện hiển thị 2 tài liệu / 2 bài nộp cạnh nhau, tô sáng phần trùng khớp | **Streamlit** + **FastAPI REST API** |
+
+---
+
+## 🏗 Kiến trúc hệ thống
+
+```mermaid
+flowchart LR
+    UI["Streamlit Web UI (app.py)"] -->|HTTP REST /api/v1/*| API["FastAPI Backend (api/)"]
+    API --> Core["Pure Python Core (core/, src/, dedup/)"]
+    Core --> Algos["MinHash · LSH · PPJoin · SimHash · Bloom · Winnowing · DSU"]
+    Formal["Lean 4 + Mathlib (lean/)"] -.->|Formal Verification| Core
+```
+
+<details>
+<summary>📁 <b>Xem chi tiết cấu trúc thư mục</b></summary>
+
+- `app.py`, `run_app.bat`, `run_app.sh`: Giao diện web tương tác Streamlit (F1–F6, Dashboard KPI, Cluster Network, LSH S-Curve, Benchmark, QA).
+- `dupdetect/`: Module hỗ trợ Frontend/QA (parser CSV/JSON, sinh dữ liệu tổng hợp, benchmark, mutation testing).
+- `core/`: Tiện ích chuẩn hóa văn bản tiếng Việt, shingling, Jaccard, Union-Find, `BloomFilter`, `SimHash`, `Winnowing` và `PPJoin`.
+- `dedup/`: Bản cài đặt tham chiếu mô hình toán học M1–M4 (`core.py`).
 - `src/`:
   - `src/algorithms/`: Thư viện thuật toán thuần Python 3.11+ (`shingling`, `minhash`, `lsh`, `levenshtein`, `jaro_winkler`, `blocking`, `dsu`, `similarity`, `pipeline`).
   - `src/optimization/`: Profiler (`time.perf_counter`, `cProfile`, `tracemalloc`) và tối ưu hóa (`array('Q')`, `bytes` LSH keys, memoization, Mersenne folding).
 - `api/`: Lớp dịch vụ REST API FastAPI (`main.py`, `schemas.py`, `service.py`).
-- `tests/`: Unit tests, property-based tests (Hypothesis), API integration tests, QA tests và benchmarks (`tests/unit/`, `tests/benchmark/`, `test_api.py`, `test_core.py`, `test_invariants.py`, `test_frontend_qa_core.py`, `test_io_utils.py`, `test_mutation_testing.py`).
-- `experiments/`: Script chạy demo (`scripts/run_demo.py`), tạo biểu đồ (`scripts/generate_plots.py`), kiểm chứng Bloom N3 $10^6$ (`scripts/verify_bloom_n3.py`), dữ liệu kết quả (`results/`) và biểu đồ SVG (`plots/`).
-- `docs/`: Đặc tả mô hình toán học (`MODEL.md`), tài liệu thiết kế thuật toán, phân tích độ phức tạp, báo cáo tối ưu, hướng dẫn người dùng (`USER_GUIDE.md`), thực nghiệm (`EXPERIMENTS.md`), tích hợp (`INTEGRATION.md`, `integration_notes.md`) và kịch bản demo (`VIDEO_DEMO_SCRIPT.md`).
-- `lean/`: Chứng minh hình thức bằng Lean 4 (`v4.24.0` + Mathlib: `DedupCore.lean`, `DedupCore/Basic.lean`, `lakefile.toml`, `lean-toolchain`, `DupDetectProof.lean`).
+- `tests/`: 146 bài kiểm thử (unit, property-based Hypothesis, API integration, QA & benchmarks).
+- `experiments/`: Script chạy demo, tạo biểu đồ SVG và kiểm chứng quy mô lớn N1–N4 (`results/`, `plots/`).
+- `docs/`: Báo cáo PDF (`Bao_cao_DupDetect.pdf`), đặc tả mô hình (`MODEL.md`), tài liệu thiết kế & phân tích độ phức tạp.
+- `lean/`: Chứng minh hình thức bằng Lean 4 (`v4.24.0` + Mathlib: `DedupCore.lean`, `DedupCore/Basic.lean`).
 
-## Khởi chạy nhanh bằng Docker
+</details>
 
-```bash
-docker compose up --build
-```
+---
 
-Sau khi chạy:
-- API & Swagger UI: `http://localhost:8000/docs`
-- Healthcheck: `http://localhost:8000/health`
+## 🚀 Khởi chạy nhanh
 
-## Cài đặt & Chạy cục bộ (Local)
+### 1. Cài đặt & Chạy cục bộ (Local)
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
+# Khởi chạy Backend FastAPI (Swagger UI: http://127.0.0.1:8000/docs)
 uvicorn api.main:app --reload --port 8000
-```
 
-Chạy giao diện web Streamlit (Member 4):
-
-```powershell
+# Khởi chạy Giao diện Streamlit (http://localhost:8501)
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Chạy demo & thực nghiệm:
+### 2. Chạy bằng Docker
 
-```powershell
-$env:PYTHONPATH = "."
-python experiments/scripts/run_demo.py
-python scripts/run_experiments.py
-python scripts/run_mutation_tests.py
+```bash
+docker compose up --build
 ```
+- API & Swagger UI: `http://localhost:8000/docs` · Healthcheck: `http://localhost:8000/health`
 
-## Kiểm thử & Kiểm tra chất lượng
+---
+
+## 📊 Kết quả thực nghiệm tiêu chuẩn (N1–N4)
+
+| Tiêu chí | Quy mô & Đối chứng | Kết quả đo thực tế |
+|---|---|---|
+| **N1** | **1,000,000** tài liệu tổng hợp & **10,000** bài Wikipedia tiếng Việt (`CC BY-SA 4.0`) | Gom cụm $10^6$ tài liệu trong **299.54s** (< 1 giờ); Wikipedia tiếng Việt **Recall = 1.0000** |
+| **N2** | **100,000** tài liệu (LSH vs. `datasketch` 2.1.0 & PPJoin) | Giảm **3.78 bậc độ lớn** cặp ứng viên; Recall chênh **0.0000**; nhanh hơn **3.77×** `datasketch` |
+| **N3** | **1,000,000** phần tử (Bloom Filter) | Tỉ lệ FP thực nghiệm **0.00977** vs lý thuyết **0.01004** (sai số **2.68%** < 10%) |
+| **N4** | Mã nguồn Python có nhãn (Winnowing vs. `JPlag v5.1.0`) | Winnowing đạt **Precision = 1.0, Recall = 1.0, F1 = 1.0** |
+
+---
+
+## 🧪 Kiểm thử & Kiểm tra chất lượng
 
 ```powershell
 pytest --cov=core --cov=src --cov=api --cov-branch --cov-report=term-missing --cov-fail-under=85
@@ -63,7 +106,7 @@ mypy core src api
 flake8 core src api tests
 ```
 
-## Kiểm chứng hình thức bằng Lean 4
+## 📐 Kiểm chứng hình thức bằng Lean 4
 
 ```powershell
 cd lean
