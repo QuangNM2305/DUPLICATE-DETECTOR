@@ -17,6 +17,8 @@
 
 </div>
 
+> **DupDetect** là hệ thống phát hiện tài liệu trùng lặp, liên kết bản ghi (Record Linkage) và kiểm tra đạo văn mã nguồn quy mô lớn, xây dựng hoàn toàn bằng **Pure Python** cho phần lõi thuật toán (MinHash, LSH, SimHash, PPJoin, Bloom Filter, Winnowing, DSU), kết hợp **FastAPI** + **Streamlit** và được kiểm chứng hình thức các tính chất toán học bằng **Lean 4 (Mathlib)**.
+
 ---
 
 ## ✨ Tính năng chính (F1–F6)
