@@ -96,6 +96,17 @@ docker compose up --build
 | **N3** | **1,000,000** phần tử (Bloom Filter) | Tỉ lệ FP thực nghiệm **0.00977** vs lý thuyết **0.01004** (sai số **2.68%** < 10%) |
 | **N4** | Mã nguồn Python có nhãn (Winnowing vs. `JPlag v5.1.0`) | Winnowing đạt **Precision = 1.0, Recall = 1.0, F1 = 1.0** |
 
+### 📈 Biểu đồ trực quan
+
+<div align="center">
+  <img src="experiments/plots/pipeline_candidates_comparison.svg" alt="Pipeline Candidates Comparison" width="48%" />
+  <img src="experiments/plots/minhash_memory_comparison.svg" alt="MinHash Memory Comparison" width="48%" />
+</div>
+
+<div align="center">
+  <img src="outputs/benchmark_speedup.png" alt="Benchmark Speedup" width="75%" />
+</div>
+
 ---
 
 ## 🧪 Kiểm thử & Kiểm tra chất lượng
